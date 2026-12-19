@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1620">
+<title>BCM Gateway</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:#0a1620;color:#fff;font:600 18px/1.4 system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none}
+  h1{margin:0;font-size:34px}.sub{opacity:.8;font-weight:400;font-size:15px}
+  .go{background:#d9a441;color:#3a2a00;border-radius:16px;padding:16px 36px;font-size:22px}
+  .err{color:#ffb4a8;font-size:14px;max-width:80%}
+</style>
+</head>
+<body>
+<h1>BCM Gateway</h1>
+<div class="go">Chạm để vào chơi</div>
+<div class="sub" id="sub"></div>
+<div class="err" id="err"></div>
+<script>
+// ====== CHỈNH Ở ĐÂY: địa chỉ máy chủ của bạn (IP hoặc tên miền, thêm :cổng nếu có) ======
+const SERVER = 'https://110-172-29-239.sslip.io';
+// =====================================================================================
+const url = SERVER.replace(/\/+$/, '') + '/';
+document.getElementById('sub').textContent = 'Máy chủ: ' + SERVER.replace(/^https?:\/\//, '');
+function enter() {
+  const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen;
+  try { const p = f && f.call(r, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  setTimeout(() => { location.href = url; }, 150);
+}
+document.body.addEventListener('click', enter);
+if (/__chua_dien__/.test(SERVER)) document.getElementById('err').textContent = 'Chủ tệp chưa điền địa chỉ máy chủ.';
+</script>
+</body>
+</html>
